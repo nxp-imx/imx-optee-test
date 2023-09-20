@@ -107,6 +107,7 @@ srcs += regression_nxp/ocotp/ocotp.c
 srcs += regression_nxp/digprog/digprog.c
 srcs += regression_nxp/crypto/mp_signature.c
 srcs += regression_nxp/trusted_arm_ce/trusted_arm_ce.c
+srcs += regression_nxp/ele/ele_test.c
 endif
 
 objs 	:= $(patsubst %.c,$(out-dir)/xtest/%.o, $(srcs))
@@ -198,6 +199,7 @@ ifdef CFG_REGRESSION_NXP
 	$(q)mkdir -p $(out-dir)/xtest/regression_nxp/ocotp
 	$(q)mkdir -p $(out-dir)/xtest/regression_nxp/digprog
 	$(q)mkdir -p $(out-dir)/xtest/regression_nxp/trusted_arm_ce
+	$(q)mkdir -p $(out-dir)/xtest/regression_nxp/ele
 endif
 	@echo '  CC      $<'
 	$(q)$(CC) $(CFLAGS) -c $< -o $@
