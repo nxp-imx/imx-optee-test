@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: BSD-2-Clause
 /*
- * Copyright 2021 NXP
+ * Copyright 2021, 2025 NXP
  */
 #include <stdlib.h>
 #include <stdio.h>
@@ -92,17 +92,46 @@ err:
 	return res;
 }
 
+#define READ_COMMON_FUSE 1
+#define READ_SHADOW_FUSE 0
+#ifdef CFG_IMX_ELE
+#define FUSE_READ_TC(_b, _w, _read_fuse, _exp_res) \
+	{ \
+		.bank = (_b), .word = (_w), .read_fuse = (_read_fuse), .exp_res = (_exp_res), \
+	}
+#else
 #define FUSE_READ_TC(_b, _w, _exp_res) \
 	{ \
 		.bank = (_b), .word = (_w), .exp_res = (_exp_res), \
 	}
-
+#endif
 struct fuse_read_test_case {
 	unsigned int bank;
 	unsigned int word;
+#ifdef CFG_IMX_ELE
+	bool read_fuse;
+#endif
 	TEEC_Result exp_res;
 };
 
+#ifdef CFG_IMX_ELE
+static const struct fuse_read_test_case fuse_read_tc[] = {
+	FUSE_READ_TC(0, 1, READ_COMMON_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(0, 2, READ_COMMON_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(-1, -1, READ_COMMON_FUSE, TEEC_ERROR_BAD_PARAMETERS),
+	FUSE_READ_TC(1, 8, READ_COMMON_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(1, 9, READ_COMMON_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(1, 10, READ_COMMON_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(1, 11, READ_COMMON_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(0, 1, READ_SHADOW_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(0, 2, READ_SHADOW_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(-1, -1, READ_SHADOW_FUSE, TEEC_ERROR_BAD_PARAMETERS),
+	FUSE_READ_TC(1, 8, READ_SHADOW_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(1, 9, READ_SHADOW_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(1, 10, READ_SHADOW_FUSE, TEEC_SUCCESS),
+	FUSE_READ_TC(1, 11, READ_SHADOW_FUSE, TEEC_SUCCESS),
+};
+#else
 static const struct fuse_read_test_case fuse_read_tc[] = {
 	FUSE_READ_TC(0, 1, TEEC_SUCCESS),
 	FUSE_READ_TC(0, 2, TEEC_SUCCESS),
@@ -110,6 +139,7 @@ static const struct fuse_read_test_case fuse_read_tc[] = {
 	FUSE_READ_TC(1, 128, TEEC_ERROR_BAD_PARAMETERS),
 	FUSE_READ_TC(128, 1, TEEC_ERROR_BAD_PARAMETERS),
 };
+#endif
 
 static void fuse_read(ADBG_Case_t *c)
 {
@@ -139,9 +169,13 @@ static void fuse_read(ADBG_Case_t *c)
 		Do_ADBG_BeginSubCase(c, "Request fuse read bank %d word %d",
 				     tc->bank, tc->word);
 
-		op.params[0].value.a = tc->bank;
-		op.params[0].value.b = tc->word;
+		#ifdef CFG_IMX_ELE
+			op.params[0].value.a = tc->read_fuse;
+		#else
+			op.params[0].value.a = tc->bank;
+		#endif
 
+		op.params[0].value.b = tc->word;
 		op.paramTypes = TEEC_PARAM_TYPES(TEEC_VALUE_INPUT,
 						 TEEC_VALUE_OUTPUT, TEEC_NONE,
 						 TEEC_NONE);
@@ -149,8 +183,12 @@ static void fuse_read(ADBG_Case_t *c)
 		res = TEEC_InvokeCommand(&session, PTA_OCOTP_CMD_READ_FUSE, &op,
 					 &ret_orig);
 
-		if (!ADBG_EXPECT_TEEC_RESULT(c, tc->exp_res, res))
-			goto err;
+		if (res == TEEC_ERROR_NOT_SUPPORTED) {
+			Do_ADBG_Log("Shadow Fuse reading is only permitted in Open lifecycle");
+			ADBG_EXPECT_TEEC_RESULT(c, TEEC_ERROR_NOT_SUPPORTED, res);
+		} else {
+			ADBG_EXPECT_TEEC_RESULT(c, tc->exp_res, res);
+		}
 
 		if (res == TEEC_SUCCESS)
 			Do_ADBG_Log("Fuse: 0x%X", op.params[1].value.a);
