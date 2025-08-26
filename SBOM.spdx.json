@@ -1,0 +1,64 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2025-08-24T08:10:28Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.20"
+  },
+  "name": "imx-optee-test-LF_6.12.34_2.1.0",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/91ac5642-dba1-4921-afc7-51df06055694",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-91ac5642-dba1-4921-afc7-51df06055694",
+      "name": "imx-optee-test",
+      "versionInfo": "LF_6.12.34_2.1.0",
+      "licenseConcluded": "(BSD-2-Clause)",
+      "licenseDeclared": "(BSD-2-Clause)",
+      "downloadLocation": "https://github.com/nxp-imx/imx-optee-test -b lf-6.12.34-2.1.0",
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-c17a28a7-e3d3-446f-ba0a-65e168aa1071",
+      "name": "optee-test-qemu",
+      "versionInfo": "4.5.0",
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "homepage": "https://www.trustedfirmware.org/projects/op-tee",
+      "downloadLocation": "http://ports.ubuntu.com/ubuntu-ports/ubuntu-ports/pool/universe/o/optee-test",
+      "originator": "Organization: ubuntu",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:deb/ubuntu/optee-test@4.5.0-1",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "d52ff253-b552-4b49-a1f1-546a382e2bed",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-91ac5642-dba1-4921-afc7-51df06055694"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-91ac5642-dba1-4921-afc7-51df06055694",
+      "relationshipType": "DYNAMIC_LINK",
+      "relatedSpdxElement": "SPDXRef-package-c17a28a7-e3d3-446f-ba0a-65e168aa1071"
+    }
+  ]
+}
