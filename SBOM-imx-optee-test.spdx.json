@@ -1,0 +1,93 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2025-11-12T06:58:09Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.20"
+  },
+  "name": "imx-optee-test-LF_6.12.49_2.2.0",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/566b4116-215e-4a7b-a96d-7235f1536573",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-566b4116-215e-4a7b-a96d-7235f1536573",
+      "name": "imx-optee-test",
+      "versionInfo": "LF_6.12.49_2.2.0",
+      "licenseConcluded": "(BSD-2-Clause)",
+      "licenseDeclared": "(BSD-2-Clause)",
+      "downloadLocation": "https://github.com/nxp-imx/imx-optee-test -b lf-6.12.49-2.2.0",
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-89bb5ed0-4728-45f8-a7d1-ee5e2eae89c6",
+      "name": "optee-test-qemu",
+      "versionInfo": "4.7.0",
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "homepage": "https://www.trustedfirmware.org/projects/op-tee",
+      "downloadLocation": "http://http.debian.net/debian/pool/main/o/optee-test",
+      "originator": "Organization: debian",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:deb/debian/optee-test@4.7.0-1",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "debd0717-6625-4f51-b2c5-f0fcccaadde5",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-d1bdc73d-7821-42a0-b9b1-5322f8f9a6e6",
+      "name": "optee_test",
+      "versionInfo": "4.8.0-rc1",
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "(BSD-2-Clause AND GPL-2.0-only)",
+      "homepage": "https://github.com/OP-TEE/optee_test",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: op-tee",
+      "supplier": "NOASSERTION",
+      "externalRefs": [
+        {
+          "referenceCategory": "PACKAGE-MANAGER",
+          "referenceLocator": "pkg:github/OP-TEE/optee_test@4.8.0-rc1",
+          "referenceType": "purl"
+        },
+        {
+          "referenceCategory": "OTHER",
+          "referenceLocator": "c23f2a63-60e7-47d6-ab2c-766e6a8e27f7",
+          "referenceType": "BlackDuck-ComponentOrigin"
+        }
+      ],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-566b4116-215e-4a7b-a96d-7235f1536573"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-566b4116-215e-4a7b-a96d-7235f1536573",
+      "relationshipType": "DYNAMIC_LINK",
+      "relatedSpdxElement": "SPDXRef-package-89bb5ed0-4728-45f8-a7d1-ee5e2eae89c6"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-566b4116-215e-4a7b-a96d-7235f1536573",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-d1bdc73d-7821-42a0-b9b1-5322f8f9a6e6"
+    }
+  ]
+}
