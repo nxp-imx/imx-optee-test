@@ -183,9 +183,9 @@ static void fuse_read(ADBG_Case_t *c)
 		res = TEEC_InvokeCommand(&session, PTA_OCOTP_CMD_READ_FUSE, &op,
 					 &ret_orig);
 
-		if (res == TEEC_ERROR_NOT_SUPPORTED) {
+		if (res == TEEC_ERROR_ACCESS_DENIED) {
 			Do_ADBG_Log("Shadow Fuse reading is only permitted in Open lifecycle");
-			ADBG_EXPECT_TEEC_RESULT(c, TEEC_ERROR_NOT_SUPPORTED, res);
+			ADBG_EXPECT_TEEC_RESULT(c, TEEC_ERROR_ACCESS_DENIED, res);
 		} else {
 			ADBG_EXPECT_TEEC_RESULT(c, tc->exp_res, res);
 		}
