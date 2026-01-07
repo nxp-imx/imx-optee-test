@@ -139,17 +139,15 @@ static void nxp_crypto_0024(ADBG_Case_t *c)
 	uint32_t ret_orig = 0;
 	unsigned int i = 0;
 
-	Do_ADBG_BeginSubCase(c, "Test i.MX Plain Key Generation/Sign/Verify test");
-
 	res = xtest_teec_open_session(&session, &uuid, NULL, &ret_orig);
 	if (res == TEEC_ERROR_ITEM_NOT_FOUND) {
 		Do_ADBG_Log("Skip test, PTA for ELE crypto testing not found");
-		goto exit;
+		return;
 	}
 
 	if (!ADBG_EXPECT_TEEC_SUCCESS(c, res)) {
 		Do_ADBG_Log("Failed to open TA for Plain Key generation");
-		goto exit;
+		return;
 	}
 
 	for (i = 0; i < ARRAY_SIZE(ecc_tc); i++) {
@@ -208,10 +206,7 @@ err:
 		free(public_key);
 	}
 
-exit:
-	Do_ADBG_EndSubCase(c, "Test i.MX Plain Key Generation/Sign/Verify test");
 	TEEC_CloseSession(&session);
-
 }
 ADBG_CASE_DEFINE(regression_nxp, 0024, nxp_crypto_0024,
 		 "ELE ECC Plain Key Generation with sign/verify ");
