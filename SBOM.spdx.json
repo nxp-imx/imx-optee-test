@@ -1,0 +1,71 @@
+{
+  "SPDXID": "SPDXRef-DOCUMENT",
+  "spdxVersion": "SPDX-2.3",
+  "creationInfo": {
+    "created": "2026-06-02T02:48:49Z",
+    "creators": [
+      "Organization: NXP"
+    ],
+    "licenseListVersion": "3.26"
+  },
+  "name": "imx-optee-test-lf-6.18.20-2.0.0",
+  "dataLicense": "CC0-1.0",
+  "documentNamespace": "https://nxp.com/spdx/1d6800fa-35ff-4346-9eb3-2bf33dda40a6",
+  "packages": [
+    {
+      "SPDXID": "SPDXRef-package-1d6800fa-35ff-4346-9eb3-2bf33dda40a6",
+      "name": "imx-optee-test",
+      "versionInfo": "lf-6.18.20-2.0.0",
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "BSD-2-Clause",
+      "downloadLocation": "https://github.com/nxp-imx/imx-optee-test -b lf-6.18.20-2.0.0",
+      "originator": "Organization: NXP",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-1d6800fa-35ff-4346-9eb3-2bf33dda40a6---ccb8ccab-63d8-472c-a46b-ade4097e83cc",
+      "name": "optee-test-qemu",
+      "versionInfo": "4.10.0",
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "NOASSERTION",
+      "homepage": "https://www.trustedfirmware.org/projects/op-tee",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: optee-test-qemu",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    },
+    {
+      "SPDXID": "SPDXRef-package-1d6800fa-35ff-4346-9eb3-2bf33dda40a6---d390da91-8afe-4c85-8f7a-a458f6988344",
+      "name": "optee_test",
+      "versionInfo": "4.10.0",
+      "licenseConcluded": "BSD-2-Clause",
+      "licenseDeclared": "(BSD-2-Clause AND GPL-2.0-only)",
+      "homepage": "https://github.com/OP-TEE/optee_test",
+      "downloadLocation": "NOASSERTION",
+      "originator": "Organization: optee_test",
+      "supplier": "NOASSERTION",
+      "externalRefs": [],
+      "filesAnalyzed": false
+    }
+  ],
+  "relationships": [
+    {
+      "spdxElementId": "SPDXRef-DOCUMENT",
+      "relationshipType": "DESCRIBES",
+      "relatedSpdxElement": "SPDXRef-package-1d6800fa-35ff-4346-9eb3-2bf33dda40a6"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-1d6800fa-35ff-4346-9eb3-2bf33dda40a6",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-1d6800fa-35ff-4346-9eb3-2bf33dda40a6---ccb8ccab-63d8-472c-a46b-ade4097e83cc"
+    },
+    {
+      "spdxElementId": "SPDXRef-package-1d6800fa-35ff-4346-9eb3-2bf33dda40a6",
+      "relationshipType": "CONTAINS",
+      "relatedSpdxElement": "SPDXRef-package-1d6800fa-35ff-4346-9eb3-2bf33dda40a6---d390da91-8afe-4c85-8f7a-a458f6988344"
+    }
+  ]
+}
